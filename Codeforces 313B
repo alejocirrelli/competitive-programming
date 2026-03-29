@@ -1,0 +1,38 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<long long> FuncConsultas(string &s,vector<long long>&MLinesL,vector<long long> MLinesR){
+    long long TS=s.size();
+    long long TL=MLinesL.size();
+    vector<long long>RESP(TL);
+    vector<long long>pref(TS);
+    pref[0]=0;
+    for(int i=1;i<TS;i++){
+        if(s[i]==s[i-1]){
+            pref[i]=pref[i-1]+1;
+        }
+        else{
+            pref[i]=pref[i-1];
+        }
+    }
+    for(int j=0;j<TL;j++){
+        RESP[j] = pref[MLinesR[j]-1] - pref[MLinesL[j]-1];
+    }
+    return RESP;
+}
+
+int main(){
+    string s;cin>>s;
+    int m;cin>>m;
+    vector<long long> MLinesL(m);
+    vector<long long> MLinesR(m);
+    for(int i=0;i<m;i++){
+        cin>>MLinesL[i]>>MLinesR[i];
+    }
+    vector<long long>Respuestas=FuncConsultas(s,MLinesL,MLinesR);
+    for(int i=0;i<Respuestas.size();i++){
+        cout<<Respuestas[i]<<"\n";
+    }
+
+    return 0;
+}
